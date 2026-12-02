@@ -1,9 +1,9 @@
 {
-  "name": "flecs-core",
-  "displayName": "Flecs v4.2 Core",
+  "name": "flecs-agent-skills",
+  "displayName": "Flecs Agent Skills",
   "version": "0.1.0",
   "description": "Flecs v4.2를 코어로 하는 C++/C 프로그램 설계, 쿼리·시스템·동기화 포인트 작성, meta/JSON/Flecs Script 구현 및 코드 리뷰·진단을 지원하는 스킬 번들입니다.",
-  "homepage": "https://github.com/WackyGameStudio/flecs-core",
+  "homepage": "https://github.com/WackyGameStudio/flecs-agent-skills",
   "suggestedPrompts": [
     "Flecs v4.2를 코어로 모듈·파이프라인·데이터 모델 아키텍처를 설계해줘",
     "멀티스레드 시스템과 detect_changes 쿼리의 Sync Point 안전성을 점검해줘",

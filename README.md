@@ -1,4 +1,4 @@
-# Flecs v4.2 Core Skill Pack & Plugin (`v0.1.0`)
+# Flecs Agent Skills (`v0.1.0`)
 
 [Flecs v4.2](https://www.flecs.dev/flecs/) 공식 문서·예제·C/C++ API 레퍼런스를 기반으로 제작된 AI 코딩 에이전트용 **스킬 팩 및 Antigravity 플러그인**입니다.
 
@@ -20,7 +20,7 @@ Flecs v4.2를 단순 유틸리티 라이브러리가 아니라 애플리케이�
 ## 디렉터리 구조
 
 ```text
-flecs-core/
+flecs-agent-skills/
 ├── .gitignore
 ├── LICENSE
 ├── README.md
@@ -62,12 +62,12 @@ flecs-core/
 
 **macOS / Linux:**
 ```bash
-git clone https://github.com/WackyGameStudio/flecs-core.git ~/.gemini/config/plugins/flecs-core
+git clone https://github.com/WackyGameStudio/flecs-agent-skills.git ~/.gemini/config/plugins/flecs-agent-skills
 ```
 
 **Windows (PowerShell):**
 ```powershell
-git clone https://github.com/WackyGameStudio/flecs-core.git "$env:USERPROFILE\.gemini\config\plugins\flecs-core"
+git clone https://github.com/WackyGameStudio/flecs-agent-skills.git "$env:USERPROFILE\.gemini\config\plugins\flecs-agent-skills"
 ```
 
 ### 2. Multi-Agent 프로젝트 로컬 / 전역 스킬로 설치 (`Codex`, `Claude Code`, `Cursor`, `OpenCode` 등)
@@ -76,9 +76,9 @@ git clone https://github.com/WackyGameStudio/flecs-core.git "$env:USERPROFILE\.g
 
 - **프로젝트 로컬 (`.agents/skills/`)**:
   ```bash
-  git clone https://github.com/WackyGameStudio/flecs-core.git /tmp/flecs-core
+  git clone https://github.com/WackyGameStudio/flecs-agent-skills.git /tmp/flecs-agent-skills
   mkdir -p .agents/skills
-  cp -r /tmp/flecs-core/skills/* .agents/skills/
+  cp -r /tmp/flecs-agent-skills/skills/* .agents/skills/
   ```
 - **전역 스킬 경로**:
   - Codex / OpenCode 등: `~/.agents/skills/`

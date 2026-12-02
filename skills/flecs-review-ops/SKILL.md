@@ -18,7 +18,7 @@ Flecs `v4.2` 코드베이스에서 흔히 발생하는 스레드 안전성 버�
      ```bash
      python <skill-dir>/scripts/audit_flecs_usage.py <target_dir>
      # Antigravity (Windows) 기본 경로:
-     # python "%USERPROFILE%\.gemini\config\plugins\flecs-core\skills\flecs-review-ops\scripts\audit_flecs_usage.py" <target_dir>
+     # python "%USERPROFILE%\.gemini\config\plugins\flecs-agent-skills\skills\flecs-review-ops\scripts\audit_flecs_usage.py" <target_dir>
      ```
    - 탐지된 후보 지점마다 실제 시스템 빌더 체인과 컴포넌트 정의를 읽어 오탐 여부를 검증한다.
 2. **핵심 Flecs v4 안티패턴 7가지를 점검한다**
