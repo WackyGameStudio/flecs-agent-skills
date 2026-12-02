@@ -274,7 +274,7 @@ class TestRepoIntegrity(unittest.TestCase):
         }
         self.assertTrue(set(data.keys()).issubset(allowed_keys), msg=f"Unexpected keys: {set(data.keys()) - allowed_keys}")
         self.assertEqual(data["name"], "flecs-agent-skills")
-        self.assertEqual(data["version"], "0.2.0")
+        self.assertEqual(data["version"], "0.2.1")
 
     def test_skills_frontmatter_and_links(self) -> None:
         skills_dir = REPO_ROOT / "skills"

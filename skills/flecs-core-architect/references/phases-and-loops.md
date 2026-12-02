@@ -18,7 +18,8 @@
 - **Timers & Tick Sources (`FLECS_TIMER`)**:
   - `.interval(0.2f)`: 초 단위 주기 실행. 콜백 내부 경과 시간은 `it.delta_time()` 대신 **`it.delta_system_time()`** 사용 필수!
   - `.rate(N)`: N틱마다 실행. `.timeout(sec)`: 1회성 지연 실행.
-  - **공유 & 중첩 Tick Source**: `auto ts = world.timer().interval(1.0f);` → 여러 시스템에 `.set_tick_source(ts)` (재활성화 시에도 틱 동기화 유지). `ts.stop()` / `ts.start()`, `ecs_randomize_timers()`로 초기 위상 분산.
+  - **공유 & 중첩(Nested) Tick Source**: `auto each_sec = world.timer().interval(1.0f);` → 여러 시스템에 `.set_tick_source(each_sec)`. `rate`에 입력 tick source를 연결해 중첩 가능: `auto each_min = world.timer().rate(60, each_sec);`. `stop()` / `start()`, `ecs_randomize_timers()`로 초기 위상 분산.
+- **Async Tasks 스레딩 (`world.set_task_threads(N)`)**: 내부 워커 풀(`set_threads`) 대신 외부 엔진 잡 시스템을 쓰려면 `ecs_os_api_t::task_new_` / `task_join_` 콜백을 등록하고 `world.set_task_threads(4)`를 호출한다(프레임마다 온디맨드 태스크 생성·조인).
 - **System Context**: `.ctx(&aux_query)` → 콜백에서 `auto* q = it.ctx<AuxQuery>();`.
 
 ## 3. 실행 루프 통합 패턴

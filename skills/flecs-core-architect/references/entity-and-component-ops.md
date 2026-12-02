@@ -27,6 +27,8 @@
 - **초기화/비활성화**: `e.clear()` (ID 유지한 채 모든 컴포넌트 고속 제거), `e.disable()` / `e.enable()` / `e.enabled()` (`flecs::Disabled` 태그).
 - **수동 ID/세대 복원**: `world.make_alive(id)`, `world.set_version(versioned_id)` (네트워크 ID 동기화용; 40억 이상 ID는 정상 generation 카운터).
 - **컴포넌트 등록 해제**: `world.component<T>().destruct()` (해당 컴포넌트 엔티티 삭제).
+- **복잡한 컴포넌트 데이터 (`DesignWithFlecs.md`)**: ECS 컴포넌트는 POD에 국한되지 않으며 `std::string`, `std::vector`, 커스텀 자료구조 등도 저장 가능하다(non-movable 타입은 `Sparse` 자동 적용; 단 핫/콜드 데이터는 작은 컴포넌트와 분리 권장).
+- **엔티티 이름 & 표시명**: `ChildOf` 스코프 내 이름은 고유해야 하며(C `.` / C++ `::` 경로, `lookup` $O(1)$), 에디터·디버그용 비고유 표시명은 `e.set_doc_name(...)` (`FLECS_DOC`)을 사용한다.
 - **컴포넌트 비활성화**: `flecs::CanToggle` trait 필수 → `e.disable<T>()` / `e.enable<T>()` / `e.enabled<T>()`.
 - **싱글턴 (`flecs::Singleton`)**:
   ```cpp

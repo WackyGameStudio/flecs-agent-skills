@@ -30,6 +30,8 @@
   - 상속/전이 끄기: `Unit|self`, `LocatedIn($this, SF|self)`.
 - Wildcards: `*` (`Wildcard`: 매칭 쌍마다 반복) vs `_` (`Any`: 엔티티당 최대 1회, `it.targets(idx, ...)`로 모든 타겟 조회).
 - Variables: `$var`, `$_anon`, lookup `$var.child_name`, Fact 판정 `q.iter().set_var(v, e).is_true()`.
+- **Dependent Variables**: `(Likes, $a) || (Eats, $f), Friendly($a), Healthy($f)`처럼 조건부/`Optional` (`?(DockedTo, $o), Planet($o)`) term에서 바인딩된 변수는 해당 분기가 매칭될 때만 후속 term 평가.
+- **Member Value Queries (`Queries.md`)**: `ecs_entity_t` 멤버를 리플렉션 등록하면 구조 변경 없이 멤버 값으로 필터링 가능(`Movement.value($this, Left)` / C `first.name = "Movement.value"`). 단 인덱스 가속 없이 인스턴스마다 평가하므로 고빈도 변경용으로만 사용.
 - **`group_by<Rel>()` vs `order_by<T>(cmp)` 트레이드오프**:
   - `group_by`: 캐시 쿼리 전용. 그룹 ID 오름차순으로 테이블을 묶어 **$O(1)$ 테이블 삽입**으로 매우 빠름. `.set_group(id)`로 특정 그룹만 순회; `q.groups()` 순회 순서는 미보장.
   - `order_by`: 2단계 Quicksort (테이블 내부 + 슬라이스 목록). **정렬 기준 컴포넌트는 `[in]`(`const`)** 으로 지정해야 매 프레임 불필요한 재정렬을 피함. 테이블이 많고 슬라이스가 잘게 쪼개지면 비용이 크므로 변경이 드문 데이터에 사용.

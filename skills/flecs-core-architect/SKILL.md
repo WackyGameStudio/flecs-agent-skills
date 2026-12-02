@@ -19,7 +19,7 @@ Flecs **`v4.2.0` 릴리스 태그**를 기준으로 애플리케이션의 코어
    - 모든 컴포넌트·시스템·옵저버는 반드시 `world.module<M>()` (`ECS_MODULE`) 스코프 안에 배치한다(World teardown 5단계 안전성).
    - 모듈 순서 규칙: `world.import<B>()` **이전에** 등록한 시스템은 같은 Phase에서 `B`보다 먼저, **이후에** 등록한 시스템은 뒤에 실행된다.
 2. **엔티티·컴포넌트 9대 연산과 수명을 정확히 구분한다**
-   - `get_mut<T>()`는 미보유 시 `nullptr` (v4에서 `ensure<T>()`와 분리됨). `emplace<T>(args...)`는 기본 생성자 없는 타입을 제자리 생성할 때 사용한다.
+   - `get_mut<T>()`는 미보유 시 assert (`try_get_mut<T>()`가 `nullptr` 반환; v4에서 추가 동작은 `ensure<T>()`로 분리됨). `emplace<T>(args...)`는 기본 생성자 없는 타입을 제자리 생성할 때 사용한다.
    - `ensure`/`get_mut`로 값을 바꿨다면 `modified<T>()`를 호출해야 `OnSet`/change detection이 동작한다.
    - 삭제 보호가 필요한 컴포넌트에는 `(OnDelete, Panic/Remove/Delete)`를 **명시**한다(공식 문서는 `Panic`을 기본값이라 기술하지만 `v4.2.0` C++ 등록 컴포넌트는 실제 `Remove`처럼 동작함).
 3. **관계, 계층, 프리팹, Component Traits를 선택한다**
@@ -34,6 +34,7 @@ Flecs **`v4.2.0` 릴리스 태그**를 기준으로 애플리케이션의 코어
 ## 상세 레퍼런스 및 템플릿
 
 - 엔티티 수명·9대 컴포넌트 연산·싱글턴·`get_n`·`flecs::ref`: [entity-and-component-ops.md](./references/entity-and-component-ops.md)
+- 관계(Pair 데이터·조회 API·성능)·계층(DFS/Namespacing)·설계 신호: [relationships-and-hierarchies.md](./references/relationships-and-hierarchies.md)
 - 내장 9 Phases·Tasks·Timers/TickSource·루프 통합·게임 메커니즘 패턴: [phases-and-loops.md](./references/phases-and-loops.md)
 - 전체 20종 Trait 애드온·제약·조합표 (`v4.2.0` 헤더 검증): [traits-matrix.md](./references/traits-matrix.md)
 - 모듈·다중 파이프라인·계층·프리팹/슬롯 패턴: [module-and-pipeline-patterns.md](./references/module-and-pipeline-patterns.md)

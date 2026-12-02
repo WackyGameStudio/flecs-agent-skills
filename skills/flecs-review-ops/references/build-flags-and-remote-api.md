@@ -24,6 +24,7 @@ world.set<flecs::Rest>({}); // 기본 포트 27750; 프로덕션/보안 필요 �
   - `GET /commands/capture`, `GET /commands/frame/<frame>` (지연 커맨드 프레임 캡처)
   - `PUT /action/shrink_memory`, `GET /call/<fn>?arg=val`, `PUT /script/<path>`
   - `PUT /shell/session`, `PUT /shell/session/<id>`
+- **공통 쿼리 파라미터 & JS 클라이언트**: `values=true`, `table_info=true`, `try=true` 등 지원. 웹 클라이언트는 `<script src="flecs.js">` ([flecs.js](https://www.flecs.dev/explorer/flecs.js))로 `let conn = flecs.connect("localhost");` 연결 가능.
 
 ## 3. Stats, Metrics & Alerts (`v4.2.0` 검증 코드)
 ```cpp
@@ -54,4 +55,13 @@ world.metric("HealthGauge")
   - `ecs_entity_t s = ecs_shell_session_init(world, &(ecs_shell_session_desc_t){0});`
   - `ecs_shell_result_t r = ecs_shell_run(world, s, "cd game; ls");` → 확인 후 `ecs_shell_result_fini(world, &r);`
 - 주요 내장 명령: `help`, `man`, `schema`, `cd`, `pwd`, `ls`, `tree`, `cat`, `get`, `set`, `add`, `rm`, `new`, `mv`, `find`, `grep`, `query`, `eval`, `scripts`, `script_read/write/replace/patch/errors/diff/save/reload/undo`.
-- 커스텀 명령: `ecs_function(...)` 등록 후 `EcsScriptShell::command_paths` 벡터에 부모 스코프 추가.
+- **커스텀 명령 등록 (`command_paths`)**:
+  ```c
+  ecs_entity_t cmds = ecs_entity(world, { .name = "game.commands" });
+  ecs_entity_t cmd = ecs_function(world, { .name = "spawn", .parent = cmds, .callback = spawn_cb, ... });
+  ecs_doc_set_brief(world, cmd, "Spawn prefab");
+  EcsScriptShell *sh = ecs_singleton_ensure(world, EcsScriptShell);
+  ecs_vec_append_t(NULL, &sh->command_paths, ecs_entity_t)[0] = cmds;
+  ecs_singleton_modified(world, EcsScriptShell);
+  ```
+- **Shell Resources (파일/이미지 결과 반환)**: 명령 반환 타입을 `ecs_id(ecs_shell_resource_t)`로 두고 콜백에서 `ecs_shell_resource_create(ctx->world, ecs_shell_get_session(ctx->world), "image/png", bytes, len, result->ptr)` 호출.

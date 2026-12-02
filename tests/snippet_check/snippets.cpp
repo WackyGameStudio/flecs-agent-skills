@@ -548,6 +548,74 @@ Wall main_wall(facade: SlateFacade, count: 2)
     return 0;
 }
 
+// ---------------------------------------------------------------------------
+// 10. relationships_and_timers
+// ---------------------------------------------------------------------------
+namespace test_rel {
+struct Eats { float amount = 0.0f; };
+struct Pos { float x = 0.0f, y = 0.0f; };
+struct Begin {};
+struct End {};
+struct TagRel {};
+struct Likes {};
+} // namespace test_rel
+
+static int test_relationships_and_timers() {
+    const char* test_name = "relationships_and_timers";
+    using namespace test_rel;
+    flecs::world world;
+
+    world.component<TagRel>().add(flecs::PairIsTag);
+
+    auto apples = world.entity("Apples");
+    auto e = world.entity("Actor");
+    e.set_doc_name("Display Actor");
+    CHECK(std::strcmp(e.doc_name(), "Display Actor") == 0);
+
+    // 1st-type pair data (Eats), 2nd-type pair data (Begin/End + Pos), PairIsTag (TagRel + Pos = tag)
+    e.set<Eats>(apples, {3.5f});
+    e.set<Begin, Pos>({1.0f, 2.0f});
+    e.set<End, Pos>({5.0f, 6.0f});
+    e.add<TagRel, Pos>();
+    e.add<Likes>(apples);
+
+    CHECK(e.get<Eats>(apples).amount == 3.5f);
+    CHECK((e.get<Begin, Pos>().x == 1.0f));
+    CHECK((e.get<End, Pos>().y == 6.0f));
+    CHECK((e.has<TagRel, Pos>()));
+    CHECK(e.target<Likes>() == apples);
+
+    int pair_count = 0;
+    bool saw_likes_apples = false;
+    e.each([&](flecs::id id) {
+        if (id.is_pair()) {
+            ++pair_count;
+            if (id.first() == world.id<Likes>() && id.second() == apples) {
+                saw_likes_apples = true;
+            }
+        }
+    });
+    CHECK(pair_count >= 5);
+    CHECK(saw_likes_apples);
+
+    // Nested tick source (Timer + RateFilter)
+    auto each_sec = world.timer().interval(1.0f);
+    auto every_2s = world.timer().rate(2, each_sec);
+    int hits = 0;
+    world.system("NestedTickSys")
+        .tick_source(every_2s)
+        .run([&](flecs::iter& it) {
+            while (it.next()) {}
+            ++hits;
+        });
+
+    world.progress(1.0f);
+    CHECK(hits == 0);
+    world.progress(1.0f);
+    CHECK(hits == 1);
+    return 0;
+}
+
 int main() {
     std::setvbuf(stdout, nullptr, _IONBF, 0);
     std::setvbuf(stderr, nullptr, _IONBF, 0);
@@ -567,6 +635,7 @@ int main() {
         {"alerts_metrics_rest", test_alerts_metrics_rest},
         {"fql_cheatsheet", test_fql_cheatsheet},
         {"script_v420", test_script_v420},
+        {"relationships_and_timers", test_relationships_and_timers},
     };
 
     for (const auto& c : cases) {

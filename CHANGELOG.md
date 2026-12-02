@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.1] - 2026-12-02
+
+### 수정
+- `flecs-core-architect/SKILL.md`: `get_mut<T>()` 미보유 시 assert 반환으로 오기 교정 (`try_get_mut<T>()`가 `nullptr` 반환).
+
+### 추가 (13개 Flecs `v4.2.0` 공식 매뉴얼 전 항목 커버리지 보강)
+- 신규 레퍼런스 `flecs-core-architect/references/relationships-and-hierarchies.md`: 관계 도입 6가지 설계 신호, Pair 데이터 타입 결정 4단계 규칙(1st/2nd/`PairIsTag`/다중 부착), Pair 조회·검사 API(`is_pair`, `first`, `second`, `target`, `each`, C `ecs_search_offset`), DFS/BFS/Namespacing/`set_doc_name`, 파편화/성능 규칙.
+- `entity-and-component-ops.md`: 비-POD 복잡한 컴포넌트 허용 기준, `ChildOf` 고유 경로명 vs `set_doc_name`.
+- `module-and-pipeline-patterns.md`: `ChildOf`+`SlotOf` 대비 `Parent` O(1) 슬롯 비교 보완.
+- `phases-and-loops.md`: 중첩 Tick Source(`rate(N, tick_source)`) 및 `world.set_task_threads(N)` + `ecs_os_api_t::task_new_` 외부 잡 시스템 연동.
+- `query-fql-cheatsheet.md`: Member Value Queries(`Movement.value`) 및 Dependent Variables.
+- `flecs-script-grammar.md`: Fine-grained Reactivity 규칙(`prop` 변경 시 `async` 재시작 vs `mut` 변경 시 미재시작), `flecs.script.doc`, `flecs.script.platform`.
+- `build-flags-and-remote-api.md`: REST 파라미터/`flecs.js`, Flecs Shell 커스텀 명령 등록(`command_paths`) 및 Shell Resources(`ecs_shell_resource_create`).
+- `tests/snippet_check/snippets.cpp`: 10번째 테스트 그룹 `relationships_and_timers` 추가.
+
 ## [0.2.0] - 2026-12-02
 
 ### 기준 버전 정책

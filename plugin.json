@@ -1,7 +1,7 @@
 {
   "name": "flecs-agent-skills",
   "displayName": "Flecs Agent Skills",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Flecs v4.2.0 릴리스 태그를 엄격히 기준으로 삼아 C++/C 코어 아키텍처 설계, 쿼리·시스템·동기화 포인트 작성, meta/JSON/Flecs Script 구현 및 코드 리뷰·정적 감사를 지원하는 스킬 번들입니다.",
   "homepage": "https://github.com/WackyGameStudio/flecs-agent-skills",
   "repository": "https://github.com/WackyGameStudio/flecs-agent-skills",

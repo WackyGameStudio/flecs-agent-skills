@@ -62,6 +62,7 @@ world.frame_end();
   auto inst = world.entity("my_ship").is_a(ship);
   flecs::entity inst_engine = inst.target(engine_slot); // O(1) 슬롯 조회!
   ```
+- **참고 (`ChildOf` + `SlotOf` 대비)**: `ChildOf` 계층에서는 슬롯 프리팹에 `.add(flecs::SlotOf, ship)`을 붙여 슬롯을 지정하는 전통 패턴도 존재하나, `v4.2.0`에서는 `flecs::Parent{ship}` 기반 계층이 `SlotOf` 없이도 `inst.target(slot_prefab)`로 $O(1)$ 슬롯 조회와 비단편화를 동시에 제공한다.
 
 ## 5. ID 격리 (`Entity Ranges`)
 멀티월드/네트워크 환경에서는 `auto range = world.range_new(min, max);`와 `ecs_new_from_range(world, range)`로 로컬 ID와 복제 ID 재활용 풀을 완전히 분리한다.

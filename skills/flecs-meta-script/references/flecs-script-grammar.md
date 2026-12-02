@@ -72,6 +72,9 @@ template Building {
 }
 ```
 - **템플릿 상속 & 부모 참조**: `template Button : HeadlessButton`, `template RadioButton : parent RadioGroup` (부모의 `prop`/`mut` 읽기·수정 가능).
+- **Reactivity 핵심 규칙 (`v4.2.0`)**:
+  - 미세 단위 의존성 추적(fine-grained reactivity): `const t = game[TimeOfDay]` 같은 입력이 바뀌면 스크립트 전체가 아니라 해당 값에 의존하는 분기·대입·반복 블록만 재실행된다.
+  - **`prop` vs `mut` 재실행 차이**: 인스턴스의 `prop` 변경 시 `async` 블록이 처음부터 **재시작**되지만, `mut` 변경(또는 부모 `mut` 변경) 시에는 반응형 출력만 갱신되고 `async` 블록은 재시작되지 않는다.
 
 ## 3. C/C++ 스크립트 런타임 & 함수/비동기 바인딩
 - **단발 실행**: `world.script_run("name", code)` / `world.script_run_file("scene.flecs")`
@@ -89,4 +92,7 @@ template Building {
   - `ecs_async_function` → `ecs_script_future_resolve` / `ecs_script_future_reject_id` / `ecs_script_future_cancel` / `ecs_script_future_release`.
   - 입력 이벤트(`FLECS_SCRIPT_INPUT`): C에서 `ECS_IMPORT(world, FlecsScriptInput)` 임포트 및 `ecs_script_mouse_event` / `ecs_script_keyboard_event` / `ecs_script_tasks_progress` 연동.
 - **변수 C/C++ 접근**: `world.const_var`, `world.get_const_var`, `world.mut_var`, `world.set_mut_var` (`ecs_script_vars_*` 포함).
-- **수학 애드온(`FLECS_SCRIPT_MATH`)**: `flecs.script.math` (`cos`, `sin`, `lerp`, `smoothstep`, `clamp`, `perlin2`, `Rng`).
+- **내장 모듈 (`FLECS_DOC`, `FLECS_SCRIPT_MATH`, `FLECS_SCRIPT_PLATFORM`)**:
+  - `flecs.script.math`: `cos`, `sin`, `lerp`, `smoothstep`, `clamp`, `perlin2`, `Rng`.
+  - `flecs.meta.entity` doc 메서드: `doc_name()`, `doc_uuid()`, `doc_brief()`, `doc_detail()`, `doc_link()`, `doc_color()`.
+  - `flecs.script.platform` (`FLECS_SCRIPT_PLATFORM`): `os` (`windows`/`linux`/`darwin`/`emscripten`), `compiler` (`msvc`/`clang`/`gcc`), `WINDOWS`/`POSIX`/`LINUX`/`DARWIN` 등 불리언 상수.

@@ -1,4 +1,4 @@
-# Flecs Agent Skills (`v0.2.0`)
+# Flecs Agent Skills (`v0.2.1`)
 
 > **지원 대상 버전**: **Flecs `v4.2.0` 릴리스 태그 엄격 준수** (미출시 `master` 전용 문법/기능 배제; 향후 Flecs 릴리스 태그 업데이트에 맞춰 분석 후 개정)
 
@@ -12,7 +12,7 @@ Flecs를 단순 유틸리티 라이브러리가 아니라 애플리케이션/엔
 
 | 스킬 | 용도 | 주요 문서 및 도구 |
 | :--- | :--- | :--- |
-| `flecs-core-architect` | 모듈 경계(`components.*`/`systems.*`), 커스텀 파이프라인/페이즈·타이머·태스크, 9대 컴포넌트 연산, 20종 Traits, `ChildOf` vs `Parent` 계층, 프리팹/슬롯, 게임 메커니즘 패턴 | [SKILL.md](./skills/flecs-core-architect/SKILL.md) · [entity-and-component-ops.md](./skills/flecs-core-architect/references/entity-and-component-ops.md) · [phases-and-loops.md](./skills/flecs-core-architect/references/phases-and-loops.md) · [traits-matrix.md](./skills/flecs-core-architect/references/traits-matrix.md) · [module-and-pipeline-patterns.md](./skills/flecs-core-architect/references/module-and-pipeline-patterns.md) · [core_module_template.md](./skills/flecs-core-architect/examples/core_module_template.md) |
+| `flecs-core-architect` | 모듈 경계(`components.*`/`systems.*`), 커스텀 파이프라인/페이즈·타이머·태스크, 9대 컴포넌트 연산, 관계(Pair 데이터·조회 API)·20종 Traits, `ChildOf` vs `Parent` 계층, 프리팹/슬롯, 게임 메커니즘 패턴 | [SKILL.md](./skills/flecs-core-architect/SKILL.md) · [entity-and-component-ops.md](./skills/flecs-core-architect/references/entity-and-component-ops.md) · [relationships-and-hierarchies.md](./skills/flecs-core-architect/references/relationships-and-hierarchies.md) · [phases-and-loops.md](./skills/flecs-core-architect/references/phases-and-loops.md) · [traits-matrix.md](./skills/flecs-core-architect/references/traits-matrix.md) · [module-and-pipeline-patterns.md](./skills/flecs-core-architect/references/module-and-pipeline-patterns.md) · [core_module_template.md](./skills/flecs-core-architect/examples/core_module_template.md) |
 | `flecs-queries-systems` | Cached/Uncached/Sparse 쿼리, `query_flags`, FQL 문법, `detect_changes` writer/reader 분리, `group_by`/`order_by`, 멀티스레딩 Sync Point, 옵저버(`Monitor`/`Propagate`/`Forwarding`/`yield_existing`/`enqueue`) | [SKILL.md](./skills/flecs-queries-systems/SKILL.md) · [query-fql-cheatsheet.md](./skills/flecs-queries-systems/references/query-fql-cheatsheet.md) · [sync-points-and-observers.md](./skills/flecs-queries-systems/references/sync-points-and-observers.md) |
 | `flecs-meta-script` | `flecs::meta` 리플렉션(`ECS_STRUCT`/`ECS_ENUM`, nested 순서, Opaque STL, Units), JSON 직렬화, `v4.2.0` `.flecs` 스크립트 문법(`@tree`, `prop x: template T`, `async`, C/C++ 바인딩) | [SKILL.md](./skills/flecs-meta-script/SKILL.md) · [meta-and-json.md](./skills/flecs-meta-script/references/meta-and-json.md) · [flecs-script-grammar.md](./skills/flecs-meta-script/references/flecs-script-grammar.md) |
 | `flecs-review-ops` | Flecs v4.2.0 정적 감사(`scripts/audit_flecs_usage.py`), C11↔C++20 API 대응표, `FLECS_*` 빌드 플래그, REST/Explorer/Shell/Stats/Metrics/Alerts 진단 | [SKILL.md](./skills/flecs-review-ops/SKILL.md) · [antipatterns-and-diagnostics.md](./skills/flecs-review-ops/references/antipatterns-and-diagnostics.md) · [build-flags-and-remote-api.md](./skills/flecs-review-ops/references/build-flags-and-remote-api.md) · [c-api-cheatsheet.md](./skills/flecs-review-ops/references/c-api-cheatsheet.md) · [audit_flecs_usage.py](./skills/flecs-review-ops/scripts/audit_flecs_usage.py) |
@@ -40,6 +40,7 @@ flecs-agent-skills/
 │   │       ├── entity-and-component-ops.md
 │   │       ├── module-and-pipeline-patterns.md
 │   │       ├── phases-and-loops.md
+│   │       ├── relationships-and-hierarchies.md
 │   │       └── traits-matrix.md
 │   ├── flecs-meta-script/
 │   │   ├── SKILL.md
