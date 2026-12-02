@@ -1,4 +1,4 @@
-# 표준 Flecs-Core 모듈 & 파이프라인 스캐폴드 예제
+# 표준 Flecs-Core 모듈 & 파이프라인 스캐폴드 예제 (`Flecs v4.2.0`)
 
 ```cpp
 #include <flecs.h>
@@ -64,4 +64,19 @@ struct CoreModule {
 };
 
 } // namespace app::core
+
+// Usage in main loop:
+// flecs::world world;
+// world.set_threads(4);
+// auto core = world.import<app::core::CoreModule>();
+// flecs::entity fixed_pip = core.get<app::core::CoreModule>().fixed_pipeline;
+//
+// // Option A (multiple pipelines per frame): wrap run_pipeline in frame_begin/frame_end!
+// world.frame_begin(dt);
+// world.run_pipeline(fixed_pip, dt);
+// world.frame_end();
+//
+// // Option B (single active pipeline): set_pipeline + progress()
+// // world.set_pipeline(fixed_pip);
+// // world.progress(dt);
 ```

@@ -1,12 +1,13 @@
 {
   "name": "flecs-agent-skills",
   "displayName": "Flecs Agent Skills",
-  "version": "0.1.0",
-  "description": "Flecs v4.2를 코어로 하는 C++/C 프로그램 설계, 쿼리·시스템·동기화 포인트 작성, meta/JSON/Flecs Script 구현 및 코드 리뷰·진단을 지원하는 스킬 번들입니다.",
+  "version": "0.2.0",
+  "description": "Flecs v4.2.0 릴리스 태그를 엄격히 기준으로 삼아 C++/C 코어 아키텍처 설계, 쿼리·시스템·동기화 포인트 작성, meta/JSON/Flecs Script 구현 및 코드 리뷰·정적 감사를 지원하는 스킬 번들입니다.",
   "homepage": "https://github.com/WackyGameStudio/flecs-agent-skills",
+  "repository": "https://github.com/WackyGameStudio/flecs-agent-skills",
   "suggestedPrompts": [
-    "Flecs v4.2를 코어로 모듈·파이프라인·데이터 모델 아키텍처를 설계해줘",
+    "Flecs v4.2.0을 코어로 모듈·파이프라인·데이터 모델 아키텍처를 설계해줘",
     "멀티스레드 시스템과 detect_changes 쿼리의 Sync Point 안전성을 점검해줘",
-    "flecs::meta 리플렉션과 .flecs 스크립트 템플릿을 작성해줘"
+    "flecs::meta 리플렉션과 v4.2.0 .flecs 스크립트 템플릿을 작성해줘"
   ]
 }

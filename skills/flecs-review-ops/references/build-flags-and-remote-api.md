@@ -1,4 +1,4 @@
-# 빌드 플래그 · Remote API · Shell · 관측성 레퍼런스
+# 빌드 플래그 · Remote API · Shell · 관측성 레퍼런스 (`Flecs v4.2.0`)
 
 ## 1. 주요 `FLECS_*` 빌드 플래그
 - **커스텀 빌드**: `-DFLECS_CUSTOM_BUILD` 후 필요한 모듈만 `-DFLECS_SYSTEM -DFLECS_PIPELINE ...` 활성화 (또는 `-DFLECS_NO_*`로 제외).
@@ -25,7 +25,33 @@ world.set<flecs::Rest>({}); // 기본 포트 27750; 프로덕션/보안 필요 �
   - `PUT /action/shrink_memory`, `GET /call/<fn>?arg=val`, `PUT /script/<path>`
   - `PUT /shell/session`, `PUT /shell/session/<id>`
 
-## 3. Stats, Metrics & Alerts
+## 3. Stats, Metrics & Alerts (`v4.2.0` 검증 코드)
+```cpp
+// 중요: C++ alerts/metrics 래퍼 사용 전 반드시 해당 모듈을 import해야 한다 (누락 시 크래시!).
+world.import<flecs::stats>();
+world.import<flecs::metrics>();
+world.import<flecs::alerts>();
+
+world.component<Health>().member<float>("v");
+
+world.alert<const Health>("LowHealth")
+    .message("Entity $this has low health")
+    .severity<flecs::alerts::Warning>()
+    .severity_filter<flecs::alerts::Error>(world.id<InCombat>())
+    .build();
+
+world.metric("HealthGauge")
+    .member<Health>("v")
+    .kind<flecs::metrics::Gauge>();
+```
 - **Stats**: `ecs_measure_system_time(world, true)` 활성화 후 `ecs_system_stats_get` / `ecs_pipeline_stats_get` / `ecs_memory_get`.
-- **Metrics**: `world.metric<Gauge>(...)` (`Gauge`, `Counter`, `CounterIncrement`, `CounterId`).
-- **Alerts**: `world.alert<Health>("LowHealth").message("...").severity(flecs::Warning).severity_filter<InCombat>(flecs::Error).build();` (`e.alert_count()`로 조회).
+- **Alerts 심각도 C vs C++ 차이**: C API에는 `EcsAlertInfo`, `EcsAlertWarning`, `EcsAlertError`, `EcsAlertCritical` 4단계가 있으나, C++ `flecs::alerts` 래퍼에는 `Info`, `Warning`, `Error` 3종만 정의되어 있다.
+- **Metrics 종류**: `flecs::metrics::{Gauge, Counter, CounterIncrement, CounterId}`.
+
+## 4. Flecs Shell (`FLECS_SCRIPT_SHELL`)
+- 임포트 및 세션 실행:
+  - `ECS_IMPORT(world, FlecsScriptShell);`
+  - `ecs_entity_t s = ecs_shell_session_init(world, &(ecs_shell_session_desc_t){0});`
+  - `ecs_shell_result_t r = ecs_shell_run(world, s, "cd game; ls");` → 확인 후 `ecs_shell_result_fini(world, &r);`
+- 주요 내장 명령: `help`, `man`, `schema`, `cd`, `pwd`, `ls`, `tree`, `cat`, `get`, `set`, `add`, `rm`, `new`, `mv`, `find`, `grep`, `query`, `eval`, `scripts`, `script_read/write/replace/patch/errors/diff/save/reload/undo`.
+- 커스텀 명령: `ecs_function(...)` 등록 후 `EcsScriptShell::command_paths` 벡터에 부모 스코프 추가.

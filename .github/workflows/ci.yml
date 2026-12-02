@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unittest suite
+        run: python -B -m unittest discover -s tests -v
+
+  flecs-v420-snippets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure and build snippet_check against Flecs v4.2.0
+        run: cmake -S tests/snippet_check -B build_snippets -DCMAKE_BUILD_TYPE=Release
+      - name: Build snippet_check
+        run: cmake --build build_snippets -j
+      - name: Run snippet_check
+        run: ctest --test-dir build_snippets --output-on-failure
